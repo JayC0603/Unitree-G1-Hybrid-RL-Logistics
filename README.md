@@ -5,7 +5,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Isaac_Sim-blue.svg)]()
 
 > **Final Project - Reinforcement Learning Course (Grade: 9.0/10)**  
-> **Team Members:** Huynh Thanh Duy, Truong Anh Kiet, Nguyen Dat Phi, Nguyen Le Ngoc Minh, Nguyen Minh Chanh, Hoang Ngoc Tran[cite: 23].
+> **Team Members:** Huynh Thanh Duy, Truong Anh Kiet, Nguyen Dat Phi, Nguyen Le Ngoc Minh, Nguyen Minh Chanh, Hoang Ngoc Tran.
 
 [![Recorded prototype demonstration](media/preview.jpg)](media/demo.mp4)
 *Watch the full End-to-End interactive mission: [media/demo.mp4](media/demo.mp4)*
@@ -22,11 +22,11 @@ For an in-depth analysis of the system architecture, mathematical formulations (
   <img src="assets/pipeline.png" width="800" alt="End-to-End Mission Pipeline">
 </p>
 
-Automating multi-floor warehouse logistics requires a humanoid robot to master both high-precision box manipulation and high-torque loaded stair locomotion[cite: 23]. 
+Automating multi-floor warehouse logistics requires a humanoid robot to master both high-precision box manipulation and high-torque loaded stair locomotion. 
 
-During our research, we demonstrated that the standard **Monolithic Multi-Task Distillation** paradigm fails critically on the 43-DoF Unitree G1[cite: 23]. Forcing low-frequency manipulation and high-frequency whole-body stabilization into a single network causes severe **skill interference** (0% task success) and massive **actuator torque overshoot** (spiking to -74.33 Nm at the waist pitch joint, exceeding the 50 Nm hardware limit)[cite: 23, 24].
+During our research, we demonstrated that the standard **Monolithic Multi-Task Distillation** paradigm fails critically on the 43-DoF Unitree G1. Forcing low-frequency manipulation and high-frequency whole-body stabilization into a single network causes severe **skill interference** (0% task success) and massive **actuator torque overshoot** (spiking to -74.33 Nm at the waist pitch joint, exceeding the 50 Nm hardware limit).
 
-To resolve these bottlenecks, we propose a **Decoupled Hybrid Architecture** that relies on independent control experts orchestrated by a deterministic 43-joint dispatcher[cite: 23, 24].
+To resolve these bottlenecks, we propose a **Decoupled Hybrid Architecture** that relies on independent control experts orchestrated by a deterministic 43-joint dispatcher.
 
 ## 🧠 System Architecture
 
@@ -37,12 +37,12 @@ To resolve these bottlenecks, we propose a **Decoupled Hybrid Architecture** tha
 Our solution abandons the monolithic approach in favor of three specialized modules:
 
 ### 1. Branch A: Visuomotor Manipulation Expert (Offline RL)
-- **Policy:** A **32-layer DiT (Flow Matching)** policy that predicts 64-step action chunks from head-mounted RGB images[cite: 25, 26]. The controller replans after executing the first 32 steps[cite: 25, 26].
-- **Q-Guided Success Proxy:** Guided by a **Q-Critic** (trained via CQL) that acts as a learned, vision-based success proxy[cite: 26, 27]. The dispatcher recognizes a successful grasp when $Q_{\phi} > Q_{threshold}$ (e.g., 85) for 1.0s continuously, entirely eliminating the need for unreliable tactile force sensors in simulation[cite: 27].
+- **Policy:** A **32-layer DiT (Flow Matching)** policy that predicts 64-step action chunks from head-mounted RGB images. The controller replans after executing the first 32 steps.
+- **Q-Guided Success Proxy:** Guided by a **Q-Critic** (trained via CQL) that acts as a learned, vision-based success proxy. The dispatcher recognizes a successful grasp when $Q_{\phi} > Q_{threshold}$ (e.g., 85) for 1.0s continuously, entirely eliminating the need for unreliable tactile force sensors in simulation.
 
 ### 2. Branch B: Perceptive Locomotion Expert (Asymmetric PPO)
-- **Stage 1 (PPO Teacher):** An Asymmetric Actor-Critic policy trained with custom reward shaping (**Foothold Penalty** to prevent heel slips and **Torso Orientation Tracking**)[cite: 28] to handle 1.0-2.0kg payloads on a 0.08m $\times$ 0.25m stair geometry[cite: 28].
-- **Stage 2 (DAgger Student):** Co-distilled via **DAgger** (15 iterations $\times$ 50,000 steps)[cite: 28, 29] into a Student network that operates purely on Dual-Depth camera streams (adopted from the RPL framework)[cite: 23, 24].
+- **Stage 1 (PPO Teacher):** An Asymmetric Actor-Critic policy trained with custom reward shaping (**Foothold Penalty** to prevent heel slips and **Torso Orientation Tracking**) to handle 1.0-2.0kg payloads on a 0.08m $\times$ 0.25m stair geometry.
+- **Stage 2 (DAgger Student):** Co-distilled via **DAgger** (15 iterations $\times$ 50,000 steps) into a Student network that operates purely on Dual-Depth camera streams (adopted from the RPL framework).
 
 ### 3. Central 43-Joint Dispatcher
 
@@ -50,8 +50,8 @@ Our solution abandons the monolithic approach in favor of three specialized modu
   <img src="assets/torque_spike.png" width="500" alt="Torque Spike Comparison">
 </p>
 
-- **0.5s Linear Blending Handoff:** Bridges the gap between Branch A and Branch B using target interpolation over a 0.5s window[cite: 29].
-- **Hardware Safety:** Enforces strict PD gains ($K_p=60, K_d=5$ for legs)[cite: 29] and conditional dynamic grasp-locking to ensure smooth transitions, bounding commanded unclipped torque safely within the $\pm 50$ Nm limit[cite: 29].
+- **0.5s Linear Blending Handoff:** Bridges the gap between Branch A and Branch B using target interpolation over a 0.5s window.
+- **Hardware Safety:** Enforces strict PD gains ($K_p=60, K_d=5$ for legs) and conditional dynamic grasp-locking to ensure smooth transitions, bounding commanded unclipped torque safely within the $\pm 50$ Nm limit.
 
 ## 🚀 Experimental Results
 
@@ -59,7 +59,7 @@ Our solution abandons the monolithic approach in favor of three specialized modu
   <img src="assets/results_chart.png" width="600" alt="Ablation Results Chart">
 </p>
 
-Evaluated over 20 randomized seeds with payloads uniformly sampled from $U[1.0, 2.0]$ kg in Isaac Sim[cite: 30]:
+Evaluated over 20 randomized seeds with payloads uniformly sampled from $U[1.0, 2.0]$ kg in Isaac Sim:
 
 | System Variant | Pickup | Stair Ascent | Full Mission Success |
 | :--- | :---: | :---: | :---: |
@@ -68,17 +68,17 @@ Evaluated over 20 randomized seeds with payloads uniformly sampled from $U[1.0, 
 | 3. Blind PPO Baseline | 90% | 15% | **10%** |
 | 4. PPO w/o Foothold | 90% | 40% | **30%** |
 | **5. Ours (Full Hybrid)** | **95%** | **90%** | **85% (17/20)** |
-*(See Table 3 in the [Paper](./Overcoming_MultiTask_Bottlenecks.pdf) for detailed ablation analysis)*[cite: 31]
+*(See Table 3 in the [Paper](./Overcoming_MultiTask_Bottlenecks.pdf) for detailed ablation analysis)*
 
-**Continuous Timeline Execution:** The hybrid architecture successfully achieved a fully autonomous **71.140-second continuous rollout** (Pick $\rightarrow$ Handoff $\rightarrow$ Climb 5 Stairs $\rightarrow$ Place $\rightarrow$ Retract)[cite: 23, 31].
+**Continuous Timeline Execution:** The hybrid architecture successfully achieved a fully autonomous **71.140-second continuous rollout** (Pick $\rightarrow$ Handoff $\rightarrow$ Climb 5 Stairs $\rightarrow$ Place $\rightarrow$ Retract).
 
-## 💻 Code Availability (Coming Soon ⏳)
+## 💻 Code Availability
 
-**Status:** Code cleanup in progress.
+**Status:** Research artifact and course-project release.
 
-This repository currently contains the End-to-End demonstration media and our full technical report. We are actively preparing our Isaac Sim environments, Flow Matching/PPO training pipelines, and the Central Dispatcher codebase for public release. 
+This repository contains the end-to-end demonstration media, technical report, figures, and project documentation. Training code and simulator assets are being organized for reproducibility. 
 
-Stay tuned for the code drop!
+
 
 ## 📁 Repository Contents
 ```text
@@ -91,5 +91,5 @@ assets/
   pipeline.png
   torque_spike.png
 Overcoming_MultiTask_Bottlenecks.pdf # FULL RESEARCH PAPER (LaTeX generated)
-README.md                            # Project documentation                          # Project documentation
+README.md                            # Project documentation
 ```
