@@ -1,0 +1,23 @@
+# Presentation-only repository: do not accidentally publish implementation or weights.
+/src/
+/code/
+/checkpoints/
+/weights/
+/datasets/
+/backups/
+/logs/
+/reports/
+.env
+.env.*
+*.pem
+*.key
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.npz
+*.npy
+__pycache__/
+.venv/
+.DS_Store
